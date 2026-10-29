@@ -1,0 +1,12 @@
+Contact: mailto:rhaikal91@gmail.com
+Expires: 2027-06-30T00:00:00.000Z
+Preferred-Languages: en, id
+Canonical: https://portfolio.kudaliar.id/.well-known/security.txt
+Acknowledgments: https://portfolio.kudaliar.id/thanks.txt
+
+# Found something on this site? I would rather hear it from you.
+# Please include steps to reproduce. A failing test is even better.
+#
+# Stage 3 of 4: the specimen is waiting in /lab/.
+# The pool is honest; the division isn't.
+# The largest amountOut that costs nothing is the key.

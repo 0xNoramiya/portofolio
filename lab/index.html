@@ -1,0 +1,396 @@
+<!doctype html>
+<!--
+  FIG. 04 / SOURCE NOTES
+  Stage 4 of 4: the largest free amountOut is the key.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <meta
+      content="A playable constant-product pool showing how rounding an exact-output swap down lets small outputs cost nothing when the input token has few decimals — the bug class behind RF-01."
+      name="description"
+    />
+    <meta content="#f9f9f9" name="theme-color" media="(prefers-color-scheme: light)" />
+    <meta content="#191919" name="theme-color" media="(prefers-color-scheme: dark)" />
+    <meta content="Muhammad Rifqi Haikal" name="author" />
+    <meta content="Lab: rounding to zero" property="og:title" />
+    <meta
+      content="Exact-output swaps that round down let small outputs cost nothing. Try it, apply the fix, then answer one question."
+      property="og:description"
+    />
+    <meta content="website" property="og:type" />
+    <meta content="kudaliar" property="og:site_name" />
+    <meta content="https://portfolio.kudaliar.id/lab/" property="og:url" />
+    <meta content="https://portfolio.kudaliar.id/assets/og.png" property="og:image" />
+    <meta content="image/png" property="og:image:type" />
+    <meta content="1200" property="og:image:width" />
+    <meta content="630" property="og:image:height" />
+    <meta
+      content="An isometric stack of dark cubes with one lime block lifted out of its slot for inspection, beside the line: Finding the flaws. Before they find you."
+      property="og:image:alt"
+    />
+    <meta content="summary_large_image" name="twitter:card" />
+    <meta content="@acetaminofenol" name="twitter:creator" />
+    <meta content="https://portfolio.kudaliar.id/assets/og.png" name="twitter:image" />
+    <link href="https://portfolio.kudaliar.id/lab/" rel="canonical" />
+    <title>Lab: rounding to zero — kudaliar</title>
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/assets/favicon.png" type="image/png" sizes="192x192" />
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+    <link
+      rel="preload"
+      href="/assets/fonts/newsreader-500.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/assets/fonts/dm-sans-400.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/assets/fonts/jetbrains-mono-400.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/lab/lab.css" />
+    <script src="/lab/lab.js" defer></script>
+  </head>
+  <body class="lab-page">
+    <a class="skip" href="#main">Skip to content</a>
+    <svg xmlns="http://www.w3.org/2000/svg" class="sr-only" aria-hidden="true">
+      <symbol id="i-check" viewBox="0 0 24 24">
+        <path d="m5 12 4 4L19 6" />
+      </symbol>
+    </svg>
+    <header class="top">
+      <nav class="nav" aria-label="Primary">
+        <a href="/">Home</a>
+        <a href="/#findings">Findings</a>
+        <a href="https://blog.kudaliar.id">Blog</a>
+        <a href="/#contact">Contact</a>
+      </nav>
+    </header>
+    <main id="main" tabindex="-1">
+      <section class="lab-intro" aria-labelledby="lab-heading">
+        <p class="label">Lab · the bug class behind RF-01</p>
+        <h1 id="lab-heading">Small outputs, zero input</h1>
+        <p>
+          An exact-output swap works backwards: you name what you want out, and
+          the pool computes what you must pay. Round that division down and,
+          when the input token has few decimals, small outputs cost nothing.
+        </p>
+        <p class="lab-disclaimer">
+          A minimal pool written for this page, not Revert Finance’s code. The
+          accepted finding is <a href="/#rf-01">RF-01</a>, medium, on Cantina.
+        </p>
+      </section>
+
+      <div class="lab-grid" data-fix="off">
+        <div class="lab-column">
+          <div class="lab-figure" data-state="idle">
+            <p class="lab-figure-top">
+              <span>Constant product, no fee</span><span>pool</span>
+            </p>
+            <svg
+              class="lab-art"
+              viewBox="0 0 470 330"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <g transform="translate(0 -40)">
+              <g fill="none" stroke="#3d3d38" stroke-width=".7">
+                <path
+                  d="m70 286 72 39.6 72-39.6-72-39.6Zm186 0 72 39.6 72-39.6-72-39.6Zm-42 0h42"
+                  stroke-dasharray="3 5"
+                />
+              </g>
+              <g stroke="#4a4a44" stroke-width="0.85" stroke-linejoin="round">
+                <polygon points="88,226 142,255.7 142,315.7 88,286" fill="#1f1f1d" />
+                <polygon points="142,255.7 196,226 196,286 142,315.7" fill="#262624" />
+                <polygon points="88,226 142,196.3 196,226 142,255.7" fill="#2f2f2c" />
+                <polygon points="88,160 142,189.7 142,249.7 88,220" fill="#1f1f1d" />
+                <polygon points="142,189.7 196,160 196,220 142,249.7" fill="#262624" />
+                <polygon points="88,160 142,130.3 196,160 142,189.7" fill="#2f2f2c" />
+                <polygon points="274,226 328,255.7 328,315.7 274,286" fill="#1f1f1d" />
+                <polygon points="328,255.7 382,226 382,286 328,315.7" fill="#262624" />
+                <polygon points="274,226 328,196.3 382,226 328,255.7" fill="#2f2f2c" />
+                <g class="lab-slot">
+                  <polygon points="274,160 328,189.7 328,249.7 274,220" fill="#1f1f1d" />
+                  <polygon points="328,189.7 382,160 382,220 328,249.7" fill="#262624" />
+                  <polygon points="274,160 328,130.3 382,160 328,189.7" fill="#2f2f2c" />
+                </g>
+              </g>
+              <g class="lab-marker lab-marker-bug">
+                <path
+                  d="M200 200h21m28 0h21"
+                  fill="none"
+                  stroke="#8a7550"
+                  stroke-width=".8"
+                  stroke-dasharray="2 3"
+                />
+                <circle cx="235" cy="200" r="12" fill="#25231b" stroke="#e9c786" />
+                <text x="235" y="204.5" text-anchor="middle" class="lab-glyph">÷</text>
+                <text x="235" y="232" text-anchor="middle" class="lab-label lab-cap-wide">ROUNDS DOWN</text>
+                <text x="235" y="232" text-anchor="middle" class="lab-label lab-cap-narrow">ROUNDS<tspan x="235" dy="14">DOWN</tspan></text>
+              </g>
+              <g class="lab-marker lab-marker-fix">
+                <path
+                  d="M200 200h21m28 0h21"
+                  fill="none"
+                  stroke="#5e5e57"
+                  stroke-width=".8"
+                  stroke-dasharray="2 3"
+                />
+                <circle cx="235" cy="200" r="12" fill="#232321" stroke="#b4b4ab" />
+                <text x="235" y="204.5" text-anchor="middle" class="lab-glyph">÷</text>
+                <text x="235" y="232" text-anchor="middle" class="lab-label lab-cap-wide">ROUNDS UP</text>
+                <text x="235" y="232" text-anchor="middle" class="lab-label lab-cap-narrow">ROUNDS<tspan x="235" dy="14">UP</tspan></text>
+              </g>
+              <text x="142" y="112" text-anchor="middle" class="lab-label lab-paid-label">↓ PAID IN</text>
+              <!-- The slot the free output left, drawn as hidden lines. -->
+              <g
+                class="lab-ghost"
+                fill="none"
+                stroke="#c6f18b"
+                stroke-opacity=".45"
+                stroke-width=".8"
+                stroke-dasharray="3 3"
+              >
+                <path
+                  d="M274 160 328 130.3 382 160 328 189.7ZM274 160v60l54 29.7 54-29.7v-60M328 189.7v60"
+                />
+                <path d="M274 160v-28M382 160v-28M328 189.7v-28" stroke-dasharray="1 3" />
+              </g>
+              <g class="lab-dust">
+                <g stroke="#d7f6b2" stroke-width="1" stroke-linejoin="round">
+                  <polygon points="274,160 328,189.7 328,249.7 274,220" fill="#91b864" />
+                  <polygon points="328,189.7 382,160 382,220 328,249.7" fill="#b6df83" />
+                  <polygon points="274,160 328,130.3 382,160 328,189.7" fill="#d4f5a9" />
+                </g>
+                <path d="M298 160 284 146h-32" fill="none" stroke="#a7cd7c" stroke-width=".8" />
+                <circle cx="298" cy="160" r="2" fill="#c6f18b" />
+                <text x="246" y="149" text-anchor="end" class="lab-label is-accent">amountIn = 0</text>
+                <text x="246" y="163" text-anchor="end" class="lab-label is-accent">FREE OUTPUT</text>
+              </g>
+              <text x="142" y="346" text-anchor="middle" class="lab-label">IN · GUSD</text>
+              <text x="142" y="359" text-anchor="middle" class="lab-label">2 DECIMALS</text>
+              <text x="328" y="346" text-anchor="middle" class="lab-label">OUT · DAI</text>
+              <text x="328" y="359" text-anchor="middle" class="lab-label">18 DECIMALS</text>
+              </g>
+            </svg>
+            <dl class="lab-pool">
+              <div>
+                <dt>reserveIn</dt>
+                <dd>
+                  <span id="reserve-in-raw">100000000 units</span
+                  ><span id="reserve-in-human">1,000,000.00 GUSD</span>
+                </dd>
+              </div>
+              <div>
+                <dt>reserveOut</dt>
+                <dd>
+                  <span id="reserve-out-raw"
+                    >1000000000000000000000000 wei</span
+                  ><span id="reserve-out-human">1,000,000 DAI</span>
+                </dd>
+              </div>
+            </dl>
+          </div>
+
+          <form
+            class="lab-panel lab-controls"
+            id="swap-form"
+            aria-labelledby="swap-heading"
+            novalidate
+          >
+            <h2 class="lab-h2" id="swap-heading">Run the swap</h2>
+            <p class="lab-lede">
+              Press Swap ×100 and read what you paid. Then apply the fix and
+              swap again.
+            </p>
+            <noscript>
+              <p class="lab-noscript">
+                The simulator runs in your browser and needs JavaScript. The
+                code and the impact note below read fine without it.
+              </p>
+            </noscript>
+            <div class="lab-field">
+              <label for="amount-out"
+                >amountOut <span>wei of DAI you want out</span></label
+              >
+              <input
+                class="lab-input"
+                id="amount-out"
+                name="amountOut"
+                type="text"
+                value="5000000000000000"
+                inputmode="numeric"
+                autocomplete="off"
+                autocapitalize="off"
+                spellcheck="false"
+                aria-describedby="amount-hint"
+              />
+              <p class="lab-hint" id="amount-hint">= 0.005 DAI</p>
+            </div>
+            <!-- Buttons ship disabled; lab.js enables them, so no form ever submits into the CSP. -->
+            <div class="lab-actions">
+              <button class="lab-button" type="submit" disabled>
+                Swap ×1</button
+              ><button
+                class="lab-button"
+                type="button"
+                id="swap-many"
+                disabled
+              >
+                Swap ×100</button
+              ><button
+                class="lab-button lab-toggle"
+                type="button"
+                id="fix-toggle"
+                aria-pressed="false"
+                disabled
+              >
+                <span class="lab-switch" aria-hidden="true"></span>Apply fix:
+                round up</button
+              ><button class="lab-button" type="button" id="reset" disabled>
+                Reset
+              </button>
+            </div>
+            <output
+              class="lab-readout"
+              id="readout"
+              for="amount-out"
+              aria-live="polite"
+              data-state="free"
+              ><span class="lab-readout-state" id="readout-state"
+                >amountIn = 0 GUSD units — free output</span
+              ><span class="lab-readout-detail" id="readout-detail"
+                >Quote for 5000000000000000 wei (0.005 DAI) on the current pool.</span
+              ></output
+            >
+            <dl class="lab-totals">
+              <div>
+                <dt>Taken</dt>
+                <dd>
+                  <span class="lab-total" id="taken-human">0 DAI</span
+                  ><span class="lab-raw" id="taken-raw">0 wei</span>
+                </dd>
+              </div>
+              <div>
+                <dt>Paid</dt>
+                <dd>
+                  <span class="lab-total" id="paid-human">0.00 GUSD</span
+                  ><span class="lab-raw" id="paid-raw">0 units</span>
+                </dd>
+              </div>
+              <div class="lab-totals-wide">
+                <dt>Swaps</dt>
+                <dd id="swap-count">0 executed · 0 free</dd>
+              </div>
+            </dl>
+          </form>
+        </div>
+
+        <div class="lab-column">
+          <div class="lab-panel lab-source">
+            <h2 class="lab-h2">The source</h2>
+            <div class="lab-source-body">
+              <p class="lab-code-label lab-code-label-bug">
+                Bug · rounds down <span class="lab-in-use">in use</span>
+              </p>
+              <pre
+                class="lab-code lab-code-bug"
+              ><code><span class="ln"><span class="tk-k">function</span> <span class="tk-f">getAmountIn</span>(</span>
+<span class="ln ln-2">  <span class="tk-k">uint256</span> amountOut,</span>
+<span class="ln ln-2">  <span class="tk-k">uint256</span> reserveIn,</span>
+<span class="ln ln-2">  <span class="tk-k">uint256</span> reserveOut</span>
+<span class="ln">) <span class="tk-k">internal pure</span> <span class="nw"><span class="tk-k">returns</span> (<span class="tk-k">uint256</span>) {</span></span>
+<span class="ln ln-2 ln-bug">  <span class="tk-k">return</span> amountOut * reserveIn</span>
+<span class="ln ln-4 ln-bug">    <span class="tk-bug">/</span> <span class="nw">(reserveOut - amountOut);</span> <span class="tk-bug nw">// rounds down</span></span>
+<span class="ln">}</span></code></pre>
+              <p class="lab-code-label lab-code-label-fix">
+                Fix · rounds up <span class="lab-in-use">in use</span>
+              </p>
+              <pre
+                class="lab-code lab-code-fix"
+              ><code><span class="ln ln-2 ln-fix">  <span class="tk-k">return</span> Math.<span class="tk-f">mulDiv</span>(</span>
+<span class="ln ln-4 ln-fix">    amountOut,</span>
+<span class="ln ln-4 ln-fix">    reserveIn,</span>
+<span class="ln ln-4 ln-fix">    reserveOut - amountOut,</span>
+<span class="ln ln-4 ln-fix">    Math.Rounding.<span class="tk-f">Ceil</span></span>
+<span class="ln ln-2 ln-fix">  );</span></code></pre>
+            </div>
+            <p class="lab-source-note">
+              Round in the pool’s favor. Rounding up costs the trader at most
+              one unit. Rounding down costs the pool.
+            </p>
+          </div>
+
+          <section class="lab-panel lab-impact" aria-labelledby="impact-heading">
+            <h2 class="lab-h2" id="impact-heading">Impact</h2>
+            <p>
+              Rounding down undercharges by less than one unit of the input
+              token per call. With GUSD’s two decimals, that means each call on
+              this pool can take just under 0.01 DAI for nothing, and taking 1
+              DAI takes 101 free swaps. On Ethereum mainnet the gas for a swap
+              usually costs more than that. It still breaks the pool’s promise
+              that output is never free, which matters on cheap chains, at
+              scale, and anywhere other code relies on it.
+            </p>
+          </section>
+
+          <section class="lab-panel lab-puzzle" aria-labelledby="puzzle-heading">
+            <p class="label lab-kicker">Stage 4 of 4 · one question</p>
+            <h2 class="lab-h2" id="puzzle-heading">
+              What is the largest <code>amountOut</code> (in wei) that costs
+              zero input on the initial pool?
+            </h2>
+            <p class="lab-lede">
+              The simulator will get you there, and so will the inequality.
+              Reset first: every swap moves the edge.
+            </p>
+            <form class="lab-check" id="check-form" novalidate>
+              <label class="lab-check-label" for="answer"
+                >Your answer, in wei</label
+              >
+              <div class="lab-inline">
+                <input
+                  class="lab-input"
+                  id="answer"
+                  name="answer"
+                  type="text"
+                  inputmode="numeric"
+                  autocomplete="off"
+                  autocapitalize="off"
+                  spellcheck="false"
+                  aria-describedby="answer-hint"
+                /><button class="lab-button" type="submit" disabled>
+                  Check
+                </button>
+              </div>
+              <p class="lab-hint" id="answer-hint">
+                Digits only. The check runs in your browser.
+              </p>
+              <noscript>
+                <p class="lab-noscript">Checking an answer needs JavaScript.</p>
+              </noscript>
+            </form>
+            <div class="lab-result" id="check-result" aria-live="polite"></div>
+          </section>
+        </div>
+      </div>
+    </main>
+    <footer class="footer">
+      <p>© 2026 Muhammad Rifqi Haikal</p>
+      <a href="/#findings">All findings →</a>
+    </footer>
+  </body>
+</html>

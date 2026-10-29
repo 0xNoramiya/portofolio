@@ -1,121 +1,60 @@
 (() => {
-  const menuButton = document.querySelector(".menu-toggle");
-  const navigation = document.querySelector("#navigation");
-  const mobile = window.matchMedia("(max-width: 760px)");
-
-  const closeMenu = (restoreFocus = false) => {
-    menuButton.setAttribute("aria-expanded", "false");
-    menuButton.setAttribute("aria-label", "Open navigation");
-    navigation.classList.remove("is-open");
-    if (restoreFocus) menuButton.focus();
-  };
-
-  menuButton.hidden = false;
-  navigation.classList.add("is-enhanced");
-  menuButton.addEventListener("click", () => {
-    const open = menuButton.getAttribute("aria-expanded") !== "true";
-    menuButton.setAttribute("aria-expanded", String(open));
-    menuButton.setAttribute(
-      "aria-label",
-      open ? "Close navigation" : "Open navigation",
+  // Banjarmasin keeps WITA (UTC+8) all year; the markup's "UTC+8" stands in until the first tick.
+  const clock = document.querySelector(".clock");
+  const time = clock.querySelector(".clock-time");
+  const periods = clock.querySelectorAll("[data-period]");
+  const format = new Intl.DateTimeFormat("en-US", {
+    timeZone: "Asia/Makassar",
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
+    hour12: true,
+  });
+  const tick = () => {
+    const parts = Object.fromEntries(
+      format.formatToParts(new Date()).map((part) => [part.type, part.value]),
     );
-    navigation.classList.toggle("is-open", open);
-  });
-  navigation.addEventListener("click", (event) => {
-    const link = event.target.closest("a");
-    if (!link) return;
-    closeMenu();
-    if (mobile.matches)
-      document
-        .querySelector(link.getAttribute("href"))
-        ?.focus({ preventScroll: true });
-  });
-  document.addEventListener("keydown", (event) => {
-    if (
-      event.key === "Escape" &&
-      menuButton.getAttribute("aria-expanded") === "true"
-    )
-      closeMenu(true);
-  });
-  document.addEventListener("click", (event) => {
-    if (!event.target.closest(".site-header")) closeMenu();
-  });
-  document.addEventListener("focusin", (event) => {
-    if (!event.target.closest(".site-header")) closeMenu();
-  });
-  mobile.addEventListener("change", () => closeMenu());
-
-  const filters = document.querySelector(".filters");
-  const findings = [...document.querySelectorAll(".finding")];
-  const count = document.querySelector("#finding-count");
-  filters.hidden = false;
-  filters.addEventListener("click", (event) => {
-    const button = event.target.closest("[data-filter]");
-    if (!button) return;
-    const severity = button.dataset.filter;
-    filters
-      .querySelectorAll("button")
-      .forEach((item) =>
-        item.setAttribute("aria-pressed", String(item === button)),
-      );
-    findings.forEach((finding) => {
-      finding.hidden =
-        severity !== "all" && finding.dataset.severity !== severity;
-    });
-    const visibleCount = findings.filter((finding) => !finding.hidden).length;
-    count.textContent = `${visibleCount} ${severity === "all" ? "accepted" : severity + "-severity"} findings`;
-  });
-
-  const navLinks = [...document.querySelectorAll("[data-spy]")];
-  const sections = [...document.querySelectorAll("main > section[id]")];
-  let pendingFrame = false;
-  const updateNavigation = () => {
-    const threshold = window.innerHeight * 0.35;
-    let current = "";
-    for (const section of sections) {
-      if (section.getBoundingClientRect().top <= threshold)
-        current = section.id;
-    }
-    navLinks.forEach((link) => {
-      if (link.getAttribute("href") === "#" + current)
-        link.setAttribute("aria-current", "location");
-      else link.removeAttribute("aria-current");
-    });
-    pendingFrame = false;
+    time.textContent = `${parts.hour}:${parts.minute}:${parts.second}`;
+    periods.forEach((period) =>
+      period.classList.toggle(
+        "is-now",
+        period.dataset.period === parts.dayPeriod.toUpperCase(),
+      ),
+    );
   };
-  window.addEventListener(
-    "scroll",
-    () => {
-      if (!pendingFrame) {
-        pendingFrame = true;
-        requestAnimationFrame(updateNavigation);
-      }
-    },
-    { passive: true },
-  );
-  updateNavigation();
+  tick();
+  // Align to the second boundary so the display never lags the wall clock by most of a second.
+  setTimeout(() => {
+    tick();
+    setInterval(tick, 1000);
+  }, 1000 - (Date.now() % 1000));
 
-  const copyButton = document.querySelector(".copy-email");
-  const copyLabel = copyButton.querySelector("span");
-  const copyStatus = document.querySelector("#copy-status");
-  let copyTimeout;
-  if (window.isSecureContext && navigator.clipboard?.writeText) {
-    copyButton.hidden = false;
-    copyButton.addEventListener("click", async () => {
-      clearTimeout(copyTimeout);
-      try {
-        await navigator.clipboard.writeText("rhaikal91@gmail.com");
-        copyLabel.textContent = "Copied!";
-        copyStatus.textContent = "Email address copied to clipboard.";
-      } catch {
-        copyLabel.textContent = "Try again";
-        copyStatus.textContent =
-          "Copy unavailable. Select rhaikal91@gmail.com or use the email link.";
-      }
-      copyTimeout = setTimeout(() => {
-        copyLabel.textContent = "Copy email";
-      }, 2500);
+  const tabs = [...document.querySelectorAll('[role="tab"]')];
+  const select = (tab) => {
+    tabs.forEach((other) => {
+      const selected = other === tab;
+      other.setAttribute("aria-selected", String(selected));
+      other.tabIndex = selected ? 0 : -1;
+      document.getElementById(other.getAttribute("aria-controls")).hidden =
+        !selected;
     });
-  }
+  };
+  tabs.forEach((tab, index) => {
+    tab.addEventListener("click", () => select(tab));
+    tab.addEventListener("keydown", (event) => {
+      const step = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
+      if (!step) return;
+      const next = tabs[(index + step + tabs.length) % tabs.length];
+      select(next);
+      next.focus();
+    });
+  });
+
   document.querySelector("#year").textContent = new Date().getFullYear();
+
+  console.log(
+    "%cYOU OPENED DEVTOOLS.%c\nGood instinct. There is a flag on this site.\nStage 1 of 4: auditors start with the headers.",
+    "font: 600 12px monospace; color: #1c2715; background: #c6f18b; padding: 2px 6px",
+    "font: 12px monospace; color: #8b8b84",
+  );
 })();

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <meta content="noindex" name="robots" />
+    <meta content="#f9f9f9" name="theme-color" media="(prefers-color-scheme: light)" />
+    <meta content="#191919" name="theme-color" media="(prefers-color-scheme: dark)" />
+    <title>Not found — kudaliar</title>
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/assets/favicon.png" type="image/png" sizes="192x192" />
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+    <link
+      rel="preload"
+      href="/assets/fonts/newsreader-500.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/assets/fonts/jetbrains-mono-400.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/404.css" />
+    <script src="/404.js" defer></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <svg xmlns="http://www.w3.org/2000/svg" class="sr-only" aria-hidden="true">
+      <symbol id="cube" viewBox="0 0 18 20">
+        <path d="M9 0l9 5-9 5-9-5z" />
+        <path d="M0 5l9 5v10L0 15z" fill-opacity=".55" />
+        <path d="M18 5l-9 5v10l9-5z" fill-opacity=".8" />
+      </symbol>
+    </svg>
+    <header class="top">
+      <nav class="nav" aria-label="Primary">
+        <a href="/">Home</a>
+        <a href="/#findings">Findings</a>
+        <a href="/lab/">Lab</a>
+        <a href="/#contact">Contact</a>
+      </nav>
+    </header>
+    <main id="main" class="notfound" tabindex="-1">
+      <h1>Nothing at this address</h1>
+      <div class="obj route">
+        <span class="widget-label">Route inspection</span>
+        <span class="cubes" aria-hidden="true">
+          <svg class="cube"><use href="#cube" /></svg>
+          <svg class="cube"><use href="#cube" /></svg>
+          <svg class="cube"><use href="#cube" /></svg>
+          <svg class="cube missing" viewBox="0 0 18 20"
+            ><path d="M9 .5l8.5 4.75v9.5L9 19.5.5 14.75v-9.5Z" /></svg>
+          <svg class="cube"><use href="#cube" /></svg>
+        </span>
+        <p class="route-line">
+          GET <code id="req">/…</code> <span aria-hidden="true">→</span
+          ><span class="sr-only">returned</span> 404
+        </p>
+        <p class="route-note" id="req-note"></p>
+      </div>
+      <p class="notfound-copy">
+        A typo, a page that moved, or a link that was never valid. Only one of
+        those is my bug.
+      </p>
+      <p class="notfound-links">
+        <a href="/">Back home →</a>
+        <a id="report-link" href="mailto:rhaikal91@gmail.com?subject=Broken%20link"
+          >Report a broken link</a
+        >
+      </p>
+    </main>
+  </body>
+</html>
