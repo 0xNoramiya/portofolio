@@ -291,7 +291,7 @@
     const flagLine = element("p");
     flagLine.append(chip);
     const writeup = element("a", "", "Send a three-line writeup");
-    writeup.href = "mailto:rhaikal91@gmail.com?subject=Lab%20solve";
+    writeup.href = "mailto:admin@kudaliar.id?subject=Lab%20solve";
     const thanks = element("p");
     const list = element("a");
     list.href = "/thanks.txt";
