@@ -11,8 +11,8 @@
       content="A playable constant-product pool showing how rounding an exact-output swap down lets small outputs cost nothing when the input token has few decimals — the bug class behind RF-01."
       name="description"
     />
-    <meta content="#f9f9f9" name="theme-color" media="(prefers-color-scheme: light)" />
-    <meta content="#191919" name="theme-color" media="(prefers-color-scheme: dark)" />
+    <meta content="#f9f8f4" name="theme-color" media="(prefers-color-scheme: light)" />
+    <meta content="#171715" name="theme-color" media="(prefers-color-scheme: dark)" />
     <meta content="Muhammad Rifqi Haikal" name="author" />
     <meta content="Lab: rounding to zero" property="og:title" />
     <meta
@@ -27,7 +27,7 @@
     <meta content="1200" property="og:image:width" />
     <meta content="630" property="og:image:height" />
     <meta
-      content="An isometric stack of dark cubes with one lime block lifted out of its slot for inspection, beside the line: Finding the flaws. Before they find you."
+      content="An engraved heart with red circuit traces beside Muhammad Rifqi Haikal’s name."
       property="og:image:alt"
     />
     <meta content="summary_large_image" name="twitter:card" />
@@ -37,10 +37,11 @@
     <title>Lab: rounding to zero — kudaliar</title>
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" href="/assets/favicon.png" type="image/png" sizes="192x192" />
+    <link rel="icon" href="/assets/mark.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
     <link
       rel="preload"
-      href="/assets/fonts/newsreader-500.woff2"
+      href="/assets/fonts/inter-display.woff2"
       as="font"
       type="font/woff2"
       crossorigin
@@ -62,6 +63,7 @@
     <link rel="stylesheet" href="/styles.css" />
     <link rel="stylesheet" href="/lab/lab.css" />
     <script src="/lab/lab.js" defer></script>
+    <script src="/script.js" defer></script>
   </head>
   <body class="lab-page">
     <a class="skip" href="#main">Skip to content</a>
@@ -71,25 +73,33 @@
       </symbol>
     </svg>
     <header class="top">
-      <nav class="nav" aria-label="Primary">
-        <a href="/">Home</a>
-        <a href="/#findings">Findings</a>
-        <a href="https://blog.kudaliar.id">Blog</a>
-        <a href="/#contact">Contact</a>
-      </nav>
+      <div class="wrap bar">
+        <a class="brand" href="/" aria-label="Kudaliar home">
+          <img src="/assets/mark.svg" width="34" height="34" alt="" />kudaliar
+        </a>
+        <nav class="nav" id="nav" aria-label="Primary">
+          <a href="/#projects">Work</a>
+          <a href="/#findings">Audits</a>
+          <a href="/#podiums">Podiums</a>
+          <a href="/#writing">Writing</a>
+          <a href="/lab/">Lab <span aria-hidden="true">↗</span></a>
+        </nav>
+        <a class="contact-link" href="/#contact">Get in touch <svg viewBox="0 0 20 20" class="icon" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11"/></svg></a>
+        <button type="button" class="menu" aria-expanded="false" aria-controls="nav" hidden>Menu</button>
+      </div>
     </header>
     <main id="main" tabindex="-1">
       <section class="lab-intro" aria-labelledby="lab-heading">
         <p class="label">Lab · the bug class behind RF-01</p>
-        <h1 id="lab-heading">Small outputs, zero input</h1>
+        <h1 id="lab-heading">Small outputs, zero input<span>.</span></h1>
         <p>
           An exact-output swap works backwards: you name what you want out, and
           the pool computes what you must pay. Round that division down and,
           when the input token has few decimals, small outputs cost nothing.
         </p>
         <p class="lab-disclaimer">
-          A minimal pool written for this page, not Revert Finance’s code. The
-          accepted finding is <a href="/#rf-01">RF-01</a>, medium, on Cantina.
+          This simulator uses a simplified pool. Cantina accepted RF-01 as a medium-severity
+          finding in the <a href="https://cantina.xyz/competitions/e55ee7b9-6c99-42f8-8338-39f3dd134ef3">Revert Finance audit</a>.
         </p>
       </section>
 
@@ -390,7 +400,7 @@
     </main>
     <footer class="footer">
       <p>© 2026 Muhammad Rifqi Haikal</p>
-      <a href="/#findings">All findings →</a>
+      <a href="/#findings">Back to audits →</a>
     </footer>
   </body>
 </html>

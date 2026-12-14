@@ -1,11 +1,20 @@
 /* The lab: a playable pool for the rounding bug behind RF-01. Loads after /styles.css. */
 :root {
+  --device: #191918;
+  --device-fg: #f7f7f4;
+  --device-dim: #b8b7b0;
+  --lime: #c6f18b;
+  --accent: #446521;
+  --shadow: 0 0 0 1px var(--border);
+  --column: 660px;
   --inset: color-mix(in srgb, var(--fg) 6%, transparent);
-  --bug: #9c5b00;
+  --bug: #854d00;
   --bug-tint: rgb(255 197 61 / 0.14);
 }
 @media (prefers-color-scheme: dark) {
   :root {
+    --accent: #c6f18b;
+    --device: #10100f;
     --bug: #e9c786;
     --bug-tint: rgb(233 199 134 / 0.08);
   }
@@ -13,13 +22,17 @@
 
 .lab-intro {
   width: min(100% - 32px, var(--column));
-  margin: clamp(72px, 12vh, 128px) auto 56px;
+  margin: clamp(48px, 7vw, 96px) auto 56px;
   color: var(--fg-muted);
+}
+.lab-intro .label {
+  color: var(--fg-subtle);
+  margin-bottom: 20px;
 }
 .lab-intro h1 {
   margin: 0 0 20px;
-  font: 500 clamp(34px, 3vw + 20px, 48px) / 1.08 var(--serif);
-  letter-spacing: -0.018em;
+  font: 610 clamp(42px, 5vw, 68px) / 1.02 var(--display);
+  letter-spacing: -0.04em;
   color: var(--fg);
   text-wrap: balance;
 }
@@ -27,7 +40,10 @@
   margin-top: 12px;
 }
 .lab-disclaimer {
-  font-size: 14px;
+  font-size: 15px;
+}
+.lab-disclaimer a {
+  white-space: nowrap;
 }
 .lab-disclaimer a,
 .lab-result a {
@@ -53,12 +69,13 @@
 }
 .lab-panel {
   padding: 22px 24px 24px;
-  border-radius: 10px;
+  border-radius: 4px;
   background: var(--card);
   box-shadow: var(--shadow);
 }
 .lab-h2 {
-  font: 500 21px/1.25 var(--serif);
+  font: 570 26px/1.15 var(--display);
+  letter-spacing: -0.025em;
   text-wrap: balance;
 }
 .lab-h2 code {
@@ -80,9 +97,9 @@
   font-size: 13px;
 }
 
-/* The pool sits on the same dark device face as the homepage's desk objects. */
+/* The simulation keeps a dark surface in both color schemes. */
 .lab-figure {
-  border-radius: 10px;
+  border-radius: 4px;
   background: var(--device);
   color: var(--device-fg);
   box-shadow: var(--shadow);
@@ -236,12 +253,16 @@
   text-align: center;
   text-wrap: balance;
   cursor: pointer;
-  transition:
-    background-color 150ms ease,
-    transform 120ms ease;
 }
-.lab-button:active:enabled {
-  transform: scale(0.98);
+@media (prefers-reduced-motion: no-preference) {
+  .lab-button {
+    transition:
+      background-color 150ms ease,
+      transform 120ms ease;
+  }
+  .lab-button:active:enabled {
+    transform: scale(0.98);
+  }
 }
 .lab-button:disabled {
   cursor: default;
@@ -354,7 +375,7 @@
 .lab-total {
   display: block;
   margin-top: 2px;
-  font: 500 20px/1.3 var(--serif);
+  font: 540 20px/1.3 var(--display);
 }
 .lab-raw {
   display: block;
@@ -533,6 +554,7 @@
 }
 
 .lab-page .footer {
+  margin-top: 64px;
   width: min(100% - 32px, 1040px);
 }
 .lab-page .footer a:hover {

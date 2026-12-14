@@ -9,18 +9,18 @@
     <meta charset="utf-8" />
     <meta content="width=device-width, initial-scale=1.0" name="viewport" />
     <meta
-      content="Muhammad Rifqi Haikal — independent smart contract security researcher, trained as a physician. Seven accepted findings on Sherlock and Cantina across the XRP Ledger's C++ core, EVM, and Sui."
+      content="Muhammad Rifqi Haikal (kudaliar), physician and security researcher in Banjarmasin, Indonesia. Clinical AI, smart contract audits, 50+ findings and CTF write-ups."
       name="description"
     />
-    <meta content="#f9f9f9" name="theme-color" media="(prefers-color-scheme: light)" />
-    <meta content="#191919" name="theme-color" media="(prefers-color-scheme: dark)" />
+    <meta content="#f9f8f4" name="theme-color" media="(prefers-color-scheme: light)" />
+    <meta content="#171715" name="theme-color" media="(prefers-color-scheme: dark)" />
     <meta content="Muhammad Rifqi Haikal" name="author" />
     <meta
-      content="Muhammad Rifqi Haikal — Smart Contract Security"
+      content="Muhammad Rifqi Haikal — Physician &amp; Security Researcher"
       property="og:title"
     />
     <meta
-      content="Seven accepted findings on Sherlock and Cantina, each filed with a test that proves it. Available for security reviews."
+      content="Clinical AI, smart contract audits and CTF write-ups by kudaliar. Based in Banjarmasin, Indonesia."
       property="og:description"
     />
     <meta content="profile" property="og:type" />
@@ -31,20 +31,21 @@
     <meta content="1200" property="og:image:width" />
     <meta content="630" property="og:image:height" />
     <meta
-      content="An isometric stack of dark cubes with one lime block lifted out of its slot for inspection, beside the line: Finding the flaws. Before they find you."
+      content="An engraved heart with red circuit traces beside Muhammad Rifqi Haikal’s name."
       property="og:image:alt"
     />
     <meta content="summary_large_image" name="twitter:card" />
     <meta content="@acetaminofenol" name="twitter:creator" />
     <meta content="https://portfolio.kudaliar.id/assets/og.png" name="twitter:image" />
     <link href="https://portfolio.kudaliar.id/" rel="canonical" />
-    <title>Muhammad Rifqi Haikal — Smart Contract Security</title>
+    <title>Muhammad Rifqi Haikal — Physician &amp; Security Researcher</title>
     <link rel="icon" href="favicon.ico" sizes="32x32" />
     <link rel="icon" href="assets/favicon.png" type="image/png" sizes="192x192" />
+    <link rel="icon" href="/assets/mark.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
     <link
       rel="preload"
-      href="assets/fonts/newsreader-500.woff2"
+      href="assets/fonts/inter-display.woff2"
       as="font"
       type="font/woff2"
       crossorigin
@@ -71,7 +72,7 @@
         "@type": "Person",
         "name": "Muhammad Rifqi Haikal",
         "alternateName": "kudaliar",
-        "jobTitle": "Independent Smart Contract Security Researcher",
+        "jobTitle": ["Physician", "Independent Smart Contract Security Researcher"],
         "url": "https://portfolio.kudaliar.id/",
         "email": "mailto:rhaikal91@gmail.com",
         "address": {
@@ -80,6 +81,7 @@
           "addressCountry": "ID"
         },
         "knowsAbout": [
+          "Clinical AI",
           "Smart contract security",
           "XRP Ledger (rippled, C++)",
           "DeFi protocol review",
@@ -102,316 +104,733 @@
   </head>
   <body id="top">
     <a class="skip" href="#main">Skip to content</a>
-    <svg xmlns="http://www.w3.org/2000/svg" class="sr-only" aria-hidden="true">
-      <symbol id="cube" viewBox="0 0 18 20">
-        <path d="M9 0l9 5-9 5-9-5z" />
-        <path d="M0 5l9 5v10L0 15z" fill-opacity=".55" />
-        <path d="M18 5l-9 5v10l9-5z" fill-opacity=".8" />
-      </symbol>
-    </svg>
     <header class="top">
-      <nav class="nav" aria-label="Primary">
-        <a href="#findings">Findings</a>
-        <a href="/lab/">Lab</a>
-        <a href="https://blog.kudaliar.id">Blog</a>
-        <a href="#contact">Contact</a>
-      </nav>
-    </header>
-
-    <main id="main" tabindex="-1">
-      <section class="hero" aria-labelledby="hero-heading">
-        <h1 id="hero-heading">
-          I’m a physician who audits smart contracts before mainnet
-        </h1>
-
-        <figure class="obj obj-ecg">
-          <div class="monitor">
-            <div class="monitor-top" aria-hidden="true">
-              <span>II</span><span>HR 72</span>
-            </div>
-            <svg viewBox="0 0 200 60" aria-hidden="true" focusable="false">
-              <path
-                class="trace-ghost"
-                d="M0 36h14q4-6 8 0h6l3 4 5-28 5 34 3-10h8q6-10 12 0h2h14q4-6 8 0h6l3 4 5-28 5 34 3-10h8q6-10 12 0h2h14q4-6 8 0h6l3 4 5-28 5 34 3-10h8q6-10 12 0h4"
-              />
-              <path
-                class="trace"
-                pathLength="100"
-                d="M0 36h14q4-6 8 0h6l3 4 5-28 5 34 3-10h8q6-10 12 0h2h14q4-6 8 0h6l3 4 5-28 5 34 3-10h8q6-10 12 0h2h14q4-6 8 0h6l3 4 5-28 5 34 3-10h8q6-10 12 0h4"
-              />
-            </svg>
-          </div>
-          <figcaption>Lead II · trained as an MD</figcaption>
-        </figure>
-
-        <div class="obj obj-podium">
-          <p class="podium-title">Podiums, 2026</p>
-          <ul>
-            <li><b>#1</b>CodeHawks First Flight #56</li>
-            <li><b>1st</b>Midnight Network Hackathon</li>
-            <li><b>2nd</b>INTECHFEST CTF</li>
-            <li><b>3rd</b>07CTF</li>
-          </ul>
-        </div>
-
-        <a class="obj obj-book" href="/lab/">
-          <span class="book-title">Small outputs, zero input</span>
-          <span class="book-meta">Lab · RF-01</span>
+      <div class="wrap bar">
+        <a class="brand" href="#top" aria-label="Kudaliar home">
+          <img src="/assets/mark.svg" width="34" height="34" alt="" />kudaliar
         </a>
-
-        <div class="stack">
-          <p class="clock" aria-label="Local time in Banjarmasin, UTC+8">
-            <span class="clock-period" aria-hidden="true"
-              ><span data-period="AM">AM</span><span data-period="PM">PM</span></span
-            ><span class="clock-time" aria-hidden="true">UTC+8</span
-            ><span class="clock-zone" aria-hidden="true">WITA</span>
+        <nav class="nav" id="nav" aria-label="Primary">
+          <a href="#projects">Work</a>
+          <a href="#findings">Audits</a>
+          <a href="#podiums">Podiums</a>
+          <a href="#writing">Writing</a>
+          <a href="/lab/">Lab <span aria-hidden="true">↗</span></a>
+        </nav>
+        <a class="contact-link" href="#contact"
+          >Get in touch
+          <svg viewBox="0 0 20 20" class="icon" aria-hidden="true">
+            <path d="M4 16 16 4M5 4h11v11" /></svg
+        ></a>
+        <button type="button" class="menu" aria-expanded="false" aria-controls="nav" hidden>
+          Menu
+        </button>
+      </div>
+    </header>
+    <main id="main" tabindex="-1">
+      <section class="hero wrap" id="about" aria-labelledby="hero-heading">
+        <div class="intro">
+          <p class="location micro">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="10" />
+              <ellipse cx="12" cy="12" rx="4.6" ry="10" />
+              <path d="M2 12h20M4 6.5Q12 10 20 6.5M4 17.5Q12 14 20 17.5" />
+            </svg>
+            Banjarmasin, ID <span aria-hidden="true">/</span> <span class="clock">UTC+8</span> WITA
           </p>
-          <a class="obj obj-widget" href="#findings">
-            <span class="widget-label">Accepted findings</span>
-            <span class="cubes" aria-hidden="true">
-              <svg class="cube is-medium"><use href="#cube" /></svg>
-              <svg class="cube is-medium"><use href="#cube" /></svg>
-              <svg class="cube is-medium"><use href="#cube" /></svg>
-              <svg class="cube is-medium"><use href="#cube" /></svg>
-              <svg class="cube is-medium"><use href="#cube" /></svg>
-              <svg class="cube"><use href="#cube" /></svg>
-              <svg class="cube"><use href="#cube" /></svg>
-            </span>
-            <span class="widget-note">7 on Sherlock + Cantina</span>
-          </a>
+          <h1 id="hero-heading">Muhammad<br />Rifqi Haikal<span>.</span></h1>
+          <p class="bio">
+            I’m a <strong>physician and security researcher</strong>. I&nbsp;build clinical AI
+            tools, audit smart contracts, and play CTFs with TCP1P.
+          </p>
+          <div class="actions">
+            <a class="primary" href="#projects"
+              >View work
+              <svg class="icon" viewBox="0 0 20 20" aria-hidden="true">
+                <path d="M10 2v16m-7-7 7 7 7-7" />
+              </svg>
+            </a>
+            <a class="social" href="https://github.com/0xNoramiya" aria-label="GitHub">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  fill="currentColor"
+                  d="M12 .8a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.55v-2.15c-3.2.69-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.35.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.64 1.59.24 2.76.12 3.05.74.81 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.16c0 .3.21.66.79.55A11.5 11.5 0 0 0 12 .8Z"
+                />
+              </svg>
+            </a>
+            <a class="social" href="https://x.com/acetaminofenol" aria-label="X">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  fill="currentColor"
+                  fill-rule="evenodd"
+                  d="M1 1.8h6.8L13.4 9l6.2-7.2h2.2l-7.4 8.5L23 22.2h-6.8L10 14l-7.1 8.2H.7L9 12.7zM4.3 3.4l12.8 17.2h2.6L6.9 3.4Z"
+                />
+              </svg>
+            </a>
+            <a class="social" href="mailto:rhaikal91@gmail.com" aria-label="Email">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="2" y="4.5" width="20" height="15" rx="2.5" />
+                <path d="m3 6 9 7 9-7" />
+              </svg>
+            </a>
+          </div>
         </div>
 
-        <div class="obj obj-record">
-          <div class="tabs" role="tablist" aria-label="Record">
-            <button type="button" role="tab" id="tab-findings" aria-controls="panel-findings" aria-selected="true">
-              findings <span>7</span>
+        <figure class="atlas" aria-label="Anatomical illustrations">
+          <div class="plate">
+            <div class="guides" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+            <img
+              class="etching"
+              src="assets/plates/heart.webp"
+              width="1254"
+              height="1254"
+              fetchpriority="high"
+              alt="An engraved heart with red arteries branching into printed circuits"
+            />
+            <button
+              class="zoom"
+              hidden
+              aria-pressed="false"
+              aria-label="Magnify illustration"
+              aria-describedby="zoom-tip"
+            >
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="10" cy="10" r="7" />
+                <path d="m15 15 7 7M6 10h8" />
+                <path d="M10 6v8" />
+              </svg>
             </button>
-            <button type="button" role="tab" id="tab-notes" aria-controls="panel-notes" aria-selected="false" tabindex="-1">
-              notes <span>4</span>
-            </button>
-            <button type="button" role="tab" id="tab-projects" aria-controls="panel-projects" aria-selected="false" tabindex="-1">
-              projects <span>6</span>
-            </button>
+            <span id="zoom-tip" class="sr-only"
+              >Move the magnifier with the arrow keys or pointer. Press Escape to close.</span
+            >
+            <div class="lens" hidden></div>
           </div>
-          <div class="panel" id="panel-findings" role="tabpanel" aria-labelledby="tab-findings">
-            <p class="panel-head"><span>Accepted, by protocol</span><span>count</span></p>
-            <ul>
-              <li><span>XRP Ledger</span><span>4</span></li>
-              <li><span>Revert Finance</span><span>2</span></li>
-              <li><span>Current Finance</span><span>1</span></li>
-            </ul>
-            <a class="panel-more" href="#findings">all findings →</a>
+          <figcaption>
+            <svg class="signal icon" aria-hidden="true" viewBox="0 0 76 28">
+              <path d="M0 15h12q3-6 6 0h7l3 4L33 2l5 24 4-14 2 3h8q6-12 12 0h12" />
+            </svg>
+            <span class="micro" aria-live="polite" aria-atomic="true"
+              >Fig. 01 <span>/</span> Heart</span
+            >
+            <div class="turn" hidden>
+              <button aria-label="Previous illustration">
+                <svg class="icon" viewBox="0 0 20 20" aria-hidden="true">
+                  <path d="M18 10H2m7-7-7 7 7 7" />
+                </svg>
+              </button>
+              <button aria-label="Next illustration">
+                <svg class="icon" viewBox="0 0 20 20" aria-hidden="true">
+                  <path d="M2 10h16m-7-7 7 7-7 7" />
+                </svg>
+              </button>
+            </div>
+          </figcaption>
+        </figure>
+      </section>
+
+      <section class="wrap work" id="projects" aria-labelledby="projects-label">
+        <span id="tooling"></span>
+        <div class="section-bar">
+          <h2 id="projects-label">Selected work<sup>10</sup></h2>
+          <div class="filters" role="group" aria-label="Filter projects" hidden>
+            <button aria-pressed="true">All</button>
+            <button aria-pressed="false">Healthcare</button>
+            <button aria-pressed="false">Security</button>
+            <button aria-pressed="false">Web3</button>
+            <button aria-pressed="false">Other</button>
           </div>
-          <div class="panel" id="panel-notes" role="tabpanel" aria-labelledby="tab-notes" hidden>
-            <p class="panel-head"><span>Hardest writeups</span><span>field</span></p>
-            <ul>
-              <li><span>BlockJail</span><span>evm</span></li>
-              <li><span>Firefly</span><span>pwn</span></li>
-              <li><span>migurimental</span><span>web</span></li>
-            </ul>
-            <a class="panel-more" href="#writing">all notes →</a>
+          <span id="result-count" class="sr-only" role="status"></span>
+        </div>
+        <details class="project" id="lookcloser" data-category="Healthcare">
+          <summary>
+            <img
+              class="etching"
+              width="76"
+              height="76"
+              loading="lazy"
+              alt=""
+              src="assets/plates/work-0.webp"
+            />
+            <span class="project-name">LookCloser</span>
+            <span class="description"
+              >Tracking follow-up after a scan <small>Licensed to Darena Health</small></span
+            >
+            <span class="micro">Clinical AI</span>
+            <span class="plus" aria-hidden="true"></span>
+          </summary>
+          <div class="writeup">
+            <p>
+              An emergency scan rules out a clot but turns up a lung nodule. Six months later, who
+              checks whether the patient came back? I built a system that reads imaging reports,
+              tracks follow-up deadlines and checks the chart for evidence that the visit happened.
+              Four agents share 11 FHIR R4 tools over HAPI.
+            </p>
+            <p class="outcome">
+              LookCloser won first place at Agents Assemble. Darena Health now bundles it with its
+              product.
+            </p>
+            <div class="links">
+              <a href="https://devpost.com/software/lookcloser"
+                >Case study <span aria-hidden="true">↗</span></a
+              >
+              <a href="https://github.com/0xNoramiya/lookcloser-mcp"
+                >Source <span aria-hidden="true">↗</span></a
+              >
+            </div>
           </div>
-          <div class="panel" id="panel-projects" role="tabpanel" aria-labelledby="tab-projects" hidden>
-            <p class="panel-head"><span>Built out of curiosity</span><span>chain</span></p>
-            <ul>
-              <li><span>CTF Infra</span><span>evm</span></li>
-              <li><span>Constable</span><span>solana</span></li>
-              <li><span>Sealdex</span><span>solana</span></li>
-            </ul>
-            <a class="panel-more" href="#projects">all projects →</a>
+        </details>
+        <details class="project" id="tapak" data-category="Security">
+          <summary>
+            <img
+              class="etching"
+              width="76"
+              height="76"
+              loading="lazy"
+              alt=""
+              src="assets/plates/work-1.webp"
+            />
+            <span class="project-name">TAPAK</span>
+            <span class="description">Invisible watermarks for documents and video</span>
+            <span class="micro">Security</span>
+            <span class="plus" aria-hidden="true"></span>
+          </summary>
+          <div class="writeup">
+            <p>
+              A visible watermark can obscure the very detail someone needs to read. Our team built
+              TAPAK to embed an invisible mark in documents, video and other media. The codebase is
+              private.
+            </p>
+            <p class="outcome">
+              First place at Kartika Cyber Hackathon. We’re discussing a memorandum of understanding
+              with Pussiberad.
+            </p>
+            <div class="links">
+              <a
+                href="https://www.codepolitan.com/blog/final-conference-kartika-cyber-hackathon-2026/"
+                >Event report <span aria-hidden="true">↗</span></a
+              >
+            </div>
           </div>
+        </details>
+        <details class="project" id="nightrx" data-category="Healthcare Web3">
+          <summary>
+            <img
+              class="etching"
+              width="76"
+              height="76"
+              loading="lazy"
+              alt=""
+              src="assets/plates/work-2.webp"
+            />
+            <span class="project-name">NightRx</span>
+            <span class="description">Private prescriptions with zero-knowledge proofs</span>
+            <span class="micro">Privacy</span>
+            <span class="plus" aria-hidden="true"></span>
+          </summary>
+          <div class="writeup">
+            <p>
+              NightRx lets a pharmacist verify that a patient can collect a medication without
+              learning the diagnosis. The patient presents a zero-knowledge proof on Midnight.
+            </p>
+            <p class="outcome">First place in the Midnight Network Hackathon healthcare track.</p>
+            <div class="links">
+              <a href="https://nightrx.vercel.app/"
+                >Open NightRx <span aria-hidden="true">↗</span></a
+              >
+              <a href="https://github.com/0xNoramiya/nightrx"
+                >Source <span aria-hidden="true">↗</span></a
+              >
+            </div>
+          </div>
+        </details>
+        <details class="project" id="wiqaya" data-category="Other">
+          <summary>
+            <img
+              class="etching"
+              width="76"
+              height="76"
+              loading="lazy"
+              alt=""
+              src="assets/plates/work-3.webp"
+            />
+            <span class="project-name">Wiqaya</span>
+            <span class="description">A Quran reading break at your browsing limit</span>
+            <span class="micro">Browser extension</span>
+            <span class="plus" aria-hidden="true"></span>
+          </summary>
+          <div class="writeup">
+            <p>
+              When you hit a time limit on a distracting site, Wiqaya pauses the page and shows a
+              verse from the Quran. The extension is part of Quran Foundation’s connected-app
+              ecosystem.
+            </p>
+            <p class="outcome">Special mention from Quran Foundation.</p>
+            <div class="links">
+              <a href="https://0xnoramiya.github.io/wiqaya/"
+                >Website <span aria-hidden="true">↗</span></a
+              >
+              <a href="https://github.com/0xNoramiya/wiqaya/releases/latest"
+                >Latest release <span aria-hidden="true">↗</span></a
+              >
+              <a href="https://youtu.be/lHm1ml_M68I">Demo <span aria-hidden="true">↗</span></a>
+              <a href="https://github.com/0xNoramiya/wiqaya"
+                >Source <span aria-hidden="true">↗</span></a
+              >
+            </div>
+          </div>
+        </details>
+        <details class="project" id="scratchml" data-category="Other">
+          <summary>
+            <img
+              class="etching"
+              width="76"
+              height="76"
+              loading="lazy"
+              alt=""
+              src="assets/plates/work-4.webp"
+            />
+            <span class="project-name">ScratchML</span>
+            <span class="description">Teaching image classification with blocks</span>
+            <span class="micro">Education</span>
+            <span class="plus" aria-hidden="true"></span>
+          </summary>
+          <div class="writeup">
+            <p>
+              Kids draw examples or take webcam photos, then train an image classifier and use its
+              predictions in a block-based program. They can change the examples and see how the
+              model changes with them.
+            </p>
+            <p class="outcome">
+              Product Bundle prize winner. A prospective buyer has expressed interest in the IP.
+            </p>
+            <div class="links">
+              <a href="https://youtu.be/mVU8Pq_G51U">Demo <span aria-hidden="true">↗</span></a>
+              <a href="https://github.com/0xNoramiya/scratchml"
+                >Source <span aria-hidden="true">↗</span></a
+              >
+            </div>
+          </div>
+        </details>
+        <details class="project" id="sealdex" data-category="Web3">
+          <summary>
+            <img
+              class="etching"
+              width="76"
+              height="76"
+              loading="lazy"
+              alt=""
+              src="assets/plates/work-5.webp"
+            />
+            <span class="project-name">Sealdex</span>
+            <span class="description">Sealed-bid auctions for AI agents</span>
+            <span class="micro">Solana</span>
+            <span class="plus" aria-hidden="true"></span>
+          </summary>
+          <div class="writeup">
+            <p>
+              Agents bid on collectible cards on Solana devnet. Intel TDX hardware keeps bids hidden
+              while the auction runs, so a competing agent can’t simply read the leading bid and
+              beat it.
+            </p>
+            <p class="outcome">Third place at the Solana MagicBlock Hackathon.</p>
+            <div class="links">
+              <a href="https://youtu.be/kD2pv9noCwU">Demo <span aria-hidden="true">↗</span></a>
+              <a href="https://github.com/0xNoramiya/sealdex"
+                >Source <span aria-hidden="true">↗</span></a
+              >
+            </div>
+          </div>
+        </details>
+        <details class="project" id="ventriloquist" data-category="Healthcare">
+          <summary>
+            <img
+              class="etching"
+              width="76"
+              height="76"
+              loading="lazy"
+              alt=""
+              src="assets/plates/work-6.webp"
+            />
+            <span class="project-name">Ventriloquist</span>
+            <span class="description">A voice for awake patients on ventilators</span>
+            <span class="micro">Assistive tech</span>
+            <span class="plus" aria-hidden="true"></span>
+          </summary>
+          <div class="writeup">
+            <p>
+              An intubated patient can be wide awake and still have no way to say what hurts.
+              Ventriloquist turns small movements like a blink, a raised eyebrow or a lifted finger
+              into yes or no. It only speaks a message once the patient confirms it.
+            </p>
+            <div class="links">
+              <a href="https://youtu.be/E3SYIP_EP6o">Demo <span aria-hidden="true">↗</span></a>
+              <a href="https://github.com/0xNoramiya/ventriloquist"
+                >Source <span aria-hidden="true">↗</span></a
+              >
+            </div>
+          </div>
+        </details>
+        <details class="project" id="trauma" data-category="Healthcare">
+          <summary>
+            <img
+              class="etching"
+              width="76"
+              height="76"
+              loading="lazy"
+              alt=""
+              src="assets/plates/work-7.webp"
+            />
+            <span class="project-name">Agentic Trauma Life Support</span>
+            <span class="description">Trauma handoffs from chest X-rays and vitals</span>
+            <span class="micro">Clinical AI</span>
+            <span class="plus" aria-hidden="true"></span>
+          </summary>
+          <div class="writeup">
+            <p>
+              This research prototype runs the ATLS primary survey from a chest X-ray and vital
+              signs. Qwen2.5-VL-72B on an AMD MI300X drafts an ABCDE assessment and a handoff in
+              English or Bahasa Indonesia.
+            </p>
+            <div class="links">
+              <a
+                href="https://github.com/0xNoramiya/agentic-trauma-life-support/blob/main/docs/BLOG_POST.md"
+                >Write-up <span aria-hidden="true">↗</span></a
+              >
+              <a href="https://github.com/0xNoramiya/agentic-trauma-life-support"
+                >Source <span aria-hidden="true">↗</span></a
+              >
+            </div>
+          </div>
+        </details>
+        <details class="project" id="poison-pill" data-category="Security Web3">
+          <summary>
+            <img
+              class="etching"
+              width="76"
+              height="76"
+              loading="lazy"
+              alt=""
+              src="assets/plates/work-8.webp"
+            />
+            <span class="project-name">Poison Pill</span>
+            <span class="description">Prompt injection protection for trading agents</span>
+            <span class="micro">AI security</span>
+            <span class="plus" aria-hidden="true"></span>
+          </summary>
+          <div class="writeup">
+            <p>
+              A token description is untrusted input, even when an agent reads it as instructions.
+              Poison Pill isolates token text and checks unsigned Solana transactions. This builds
+              on my Gray Swan red-teaming work and Securing Agentic Systems certificate.
+            </p>
+            <div class="links">
+              <a href="https://poisonpill.vercel.app/">Website <span aria-hidden="true">↗</span></a>
+              <a href="https://youtu.be/HJ18mBetKrI">Demo <span aria-hidden="true">↗</span></a>
+              <a href="https://github.com/0xNoramiya/poisonpill"
+                >Source <span aria-hidden="true">↗</span></a
+              >
+            </div>
+          </div>
+        </details>
+        <details class="project" id="open-source" data-category="Other">
+          <summary>
+            <img
+              class="etching"
+              width="76"
+              height="76"
+              loading="lazy"
+              alt=""
+              src="assets/plates/work-9.webp"
+            />
+            <span class="project-name">Open source</span>
+            <span class="description">Merged contributions to pnpm and Hermes Agent</span>
+            <span class="micro">Developer tools</span>
+            <span class="plus" aria-hidden="true"></span>
+          </summary>
+          <div class="writeup">
+            <p>
+              In pnpm, I worked on workspace links for publish directories and early failure when
+              the package store runs out of space. In Hermes Agent, I added Hypnos to the plugin
+              catalog.
+            </p>
+            <div class="links">
+              <a href="https://github.com/pnpm/pnpm/pull/15841"
+                >pnpm #15841 <span aria-hidden="true">↗</span></a
+              >
+              <a href="https://github.com/pnpm/pnpm/pull/15697"
+                >pnpm #15697 <span aria-hidden="true">↗</span></a
+              >
+              <a href="https://github.com/NousResearch/hermes-agent/pull/150800"
+                >Hermes #150800 <span aria-hidden="true">↗</span></a
+              >
+            </div>
+          </div>
+        </details>
+
+        <details class="also">
+          <summary>More on GitHub <span class="plus" aria-hidden="true"></span></summary>
+          <div class="links">
+            <a href="https://github.com/0xNoramiya/ctf-blockchain-infra">CTF Infra ↗</a>
+            <a href="https://github.com/0xNoramiya/constable">Constable ↗</a>
+            <a href="https://github.com/0xNoramiya/shark-fin">SHARK-Fin ↗</a>
+            <a href="https://github.com/0xNoramiya/floop">FLOOP ↗</a>
+          </div>
+        </details>
+      </section>
+
+      <section class="wrap feature" id="findings" aria-labelledby="audit-title">
+        <div class="chapter">
+          <img
+            class="etching"
+            src="assets/plates/audit.webp"
+            width="96"
+            height="96"
+            loading="lazy"
+            alt=""
+          />
+          <h2 id="audit-title">Audits</h2>
+          <p>
+            I’ve reported <strong>50+ findings</strong> across protocols. I focus on AMM math,
+            reserve and sponsorship accounting, and Uniswap v4 hooks. Each report comes with a
+            runnable test and a recommended fix.
+          </p>
+          <p class="tools">C++ / rippled · Solidity · Sui Move · Rust / Anchor · Foundry</p>
+          <a class="line-link" href="/lab/"
+            >Try the rounding lab <span aria-hidden="true">↗</span></a
+          >
+        </div>
+        <div class="records">
+          <h3 class="micro">Contest rankings</h3>
+          <ul class="rows">
+            <li class="row">
+              <span>Current Finance</span><span class="tag">Sherlock</span
+              ><span class="date">#32</span>
+            </li>
+            <li class="row">
+              <span>Clear Macro by Superfluid</span><span class="tag">Sherlock</span
+              ><span class="date">#162</span>
+            </li>
+            <li class="row">
+              <span>XRP Ledger</span><span class="tag">Sherlock</span><span class="date">#75</span>
+            </li>
+            <li class="row">
+              <span>DRE App – dreUSD</span><span class="tag">Sherlock</span
+              ><span class="date">#115</span>
+            </li>
+            <li class="row">
+              <span>Tare</span><span class="tag">Sherlock</span><span class="date">#116</span>
+            </li>
+            <li class="row">
+              <span>BattleChain Confidence Pools</span><span class="tag">CodeHawks</span
+              ><span class="date">#29</span>
+            </li>
+            <li class="row">
+              <span>Revert Finance – Stableswap Hooks</span><span class="tag">Cantina</span
+              ><span class="date">#80</span>
+            </li>
+          </ul>
         </div>
       </section>
 
-      <div class="column">
-        <section class="block" id="about" aria-labelledby="about-label" tabindex="-1">
-          <h2 class="label" id="about-label">About</h2>
-          <div class="prose">
-            <p>
-              Medicine and auditing start with the same instinct: question what
-              looks normal, find the hidden failure, follow the evidence.
-            </p>
-            <p>
-              I go deepest on AMM math, reserve and sponsorship accounting, and
-              Uniswap v4 hooks. Every issue I report comes with a runnable test
-              and a recommended fix. Outside audits, I play CTFs with TCP1P.
-            </p>
-          </div>
-          <p class="stack-line">
-            C++ / rippled · Solidity · Sui Move · Rust / Anchor · Foundry
+      <section class="wrap feature" id="podiums" aria-labelledby="podiums-label">
+        <div class="chapter">
+          <img
+            class="etching"
+            src="assets/plates/podium.webp"
+            width="96"
+            height="96"
+            loading="lazy"
+            alt=""
+          />
+          <h2 id="podiums-label">Podiums<sup>18</sup></h2>
+          <p>
+            I play capture the flag with TCP1P. I’ve solved 100+ challenges across more than 30
+            competitions.
           </p>
-        </section>
-
-        <section class="block" id="findings" aria-labelledby="findings-label" tabindex="-1">
-          <h2 class="label" id="findings-label">
-            Findings <span>5 medium · 2 low</span>
-          </h2>
-          <h3 class="group">
-            XRP Ledger <span>Sherlock · Apr 2026 · embargoed</span>
-          </h3>
-          <ul class="rows">
-            <li class="row" id="xrpl-03">
-              <a href="https://audits.sherlock.xyz/contests/1260/voting/614">Vault sponsorship cannot be transferred, reassigned, or ended</a>
-              <span class="tag">medium</span>
-            </li>
-            <li class="row" id="xrpl-04">
-              <a href="https://audits.sherlock.xyz/contests/1260/voting/671">A minimally funded reserve sponsor gets a sponsored XRP <code>AMMDeposit</code> rejected</a>
-              <span class="tag">medium</span>
-            </li>
-            <li class="row" id="xrpl-01">
-              <a href="https://audits.sherlock.xyz/contests/1260/voting/611">Preclaim reserve check double-charges a first-time LP’s single-asset XRP <code>AMMDeposit</code></a>
-              <span class="tag">low</span>
-            </li>
-            <li class="row" id="xrpl-02">
-              <a href="https://audits.sherlock.xyz/contests/1260/voting/894">Lender-initiated <code>LoanSet</code> with a pre-funded sponsor returns <code>tecINTERNAL</code></a>
-              <span class="tag">low</span>
-            </li>
-          </ul>
-          <h3 class="group">
-            Revert Finance <span>Cantina · Apr 2026</span>
-          </h3>
-          <ul class="rows">
-            <li class="row" id="rf-01">
-              <a href="https://cantina.xyz/competitions/e55ee7b9-6c99-42f8-8338-39f3dd134ef3">Exact-output swaps round required input to zero for low-decimal tokens</a>
-              <span class="tag">medium</span>
-            </li>
-            <li class="row" id="rf-02">
-              <a href="https://cantina.xyz/competitions/e55ee7b9-6c99-42f8-8338-39f3dd134ef3">Lopsided first deposits overflow <code>getInvariant</code>, bricking every swap</a>
-              <span class="tag">medium</span>
-            </li>
-          </ul>
-          <h3 class="group">
-            Current Finance <span>Sherlock · Mar 2026 · M-2</span>
-          </h3>
-          <ul class="rows">
-            <li class="row" id="cf-01">
-              <a href="https://audits.sherlock.xyz/contests/1256/voting/65">A depositor can exceed the protocol deposit caps</a>
-              <span class="tag">medium</span>
-            </li>
-          </ul>
-        </section>
-
-        <section class="block" id="projects" aria-labelledby="projects-label" tabindex="-1">
-          <span id="tooling" class="alias" aria-hidden="true"></span>
-          <h2 class="label" id="projects-label">
-            Projects <a href="https://github.com/0xNoramiya">github →</a>
-          </h2>
-          <ul class="apps">
-            <li>
-              <a class="app" href="https://github.com/0xNoramiya/ctf-blockchain-infra">
-                <img class="app-icon" src="assets/projects/ctf.webp" alt="" width="64" height="64" />
-                <span class="app-name">CTF Infra</span>
-              </a>
-            </li>
-            <li>
-              <a class="app" href="https://github.com/0xNoramiya/constable">
-                <img class="app-icon" src="assets/projects/constable.webp" alt="" width="64" height="64" />
-                <span class="app-name">Constable</span>
-              </a>
-            </li>
-            <li>
-              <a class="app" href="https://github.com/0xNoramiya/sealdex">
-                <img class="app-icon" src="assets/projects/sealdex.webp" alt="" width="64" height="64" />
-                <span class="app-name">Sealdex</span>
-              </a>
-            </li>
-            <li>
-              <a class="app" href="https://github.com/0xNoramiya/nightrx">
-                <img class="app-icon" src="assets/projects/nightrx.webp" alt="" width="64" height="64" />
-                <span class="app-name">NightRx</span>
-              </a>
-            </li>
-            <li>
-              <a class="app" href="https://github.com/0xNoramiya/shark-fin">
-                <img class="app-icon" src="assets/projects/shark.webp" alt="" width="64" height="64" />
-                <span class="app-name">SHARK-Fin</span>
-              </a>
-            </li>
-            <li>
-              <a class="app" href="https://github.com/0xNoramiya/floop">
-                <img class="app-icon" src="assets/projects/floop.webp" alt="" width="64" height="64" />
-                <span class="app-name">FLOOP</span>
-              </a>
-            </li>
-          </ul>
-        </section>
-
-        <section class="block" id="writing" aria-labelledby="writing-label" tabindex="-1">
-          <h2 class="label" id="writing-label">
-            Notes <a href="https://blog.kudaliar.id">all 85+ →</a>
-          </h2>
+        </div>
+        <div class="records">
           <ul class="rows">
             <li class="row">
-              <a href="https://blog.kudaliar.id/blog/compfest-18-2026-blockjail/">COMPFEST 18: BlockJail</a>
+              <span>CodeHawks First Flight #56, Vanguard</span><span class="tag">audit</span
+              ><span class="date">#1</span>
+            </li>
+            <li class="row">
+              <a href="#nightrx"
+                >Midnight Network Hackathon, healthcare track
+                <span class="entry">NightRx ↑</span></a
+              ><span class="tag">hackathon</span><span class="date">1st</span>
+            </li>
+            <li class="row">
+              <a href="#lookcloser"
+                >Agents Assemble: The Healthcare AI Endgame
+                <span class="entry">LookCloser ↑</span></a
+              ><span class="tag">hackathon</span><span class="date">1st</span>
+            </li>
+            <li class="row">
+              <a href="#tapak">Kartika Cyber Hackathon <span class="entry">TAPAK ↑</span></a
+              ><span class="tag">hackathon</span><span class="date">1st</span>
+            </li>
+            <li class="row">
+              <span>INTECHFEST CTF</span><span class="tag">ctf</span><span class="date">2nd</span>
+            </li>
+            <li class="row">
+              <span>DevNetwork AI + ML Hackathon, TrueFoundry track</span
+              ><span class="tag">hackathon</span><span class="date">2nd</span>
+            </li>
+            <li class="row">
+              <span>07CTF</span><span class="tag">ctf</span><span class="date">3rd</span>
+            </li>
+          </ul>
+          <details class="more">
+            <summary>11 more results <span class="plus" aria-hidden="true"></span></summary>
+            <ul class="rows">
+              <li class="row">
+                <span>RITSEC CTF, with TCP1P</span><span class="tag">ctf</span
+                ><span class="date">3rd</span>
+              </li>
+              <li class="row">
+                <a href="#sealdex"
+                  >Solana MagicBlock Hackathon <span class="entry">Sealdex ↑</span></a
+                ><span class="tag">hackathon</span><span class="date">3rd</span>
+              </li>
+              <li class="row">
+                <span>Web Data Unlocked Hackathon</span><span class="tag">hackathon</span
+                ><span class="date">3rd</span>
+              </li>
+              <li class="row">
+                <span>HackerRank Orchestrate Hackathon, Aug 2026</span
+                ><span class="tag">hackathon</span><span class="date">3rd</span>
+              </li>
+              <li class="row">
+                <span>HackerRank Orchestrate Hackathon, May 2026</span
+                ><span class="tag">hackathon</span><span class="date">top 5</span>
+              </li>
+              <li class="row">
+                <span>Paradigm Optimization Hackathon</span><span class="tag">hackathon</span
+                ><span class="date">top 10</span>
+              </li>
+              <li class="row">
+                <span>CyberAcademy Helium Challenge</span><span class="tag">ctf</span
+                ><span class="date">top 15</span>
+              </li>
+              <li class="row">
+                <span>Waskita Manunggal Siber CTF</span><span class="tag">ctf</span
+                ><span class="date">finalist</span>
+              </li>
+              <li class="row">
+                <span>NEAR Hackathon</span><span class="tag">hackathon</span
+                ><span class="date">finalist</span>
+              </li>
+              <li class="row">
+                <span>Mind The Products Hackathon</span><span class="tag">hackathon</span
+                ><span class="date">honorable mention</span>
+              </li>
+              <li class="row">
+                <a href="#wiqaya">Quran Foundations Hackathon <span class="entry">Wiqaya ↑</span></a
+                ><span class="tag">hackathon</span><span class="date">honorable mention</span>
+              </li>
+            </ul>
+          </details>
+        </div>
+      </section>
+
+      <section class="wrap feature" id="writing" aria-labelledby="writing-label">
+        <div class="chapter">
+          <img
+            class="etching"
+            src="assets/plates/writing.webp"
+            width="96"
+            height="96"
+            loading="lazy"
+            alt=""
+          />
+          <h2 id="writing-label">Writing</h2>
+          <a class="line-link" href="https://blog.kudaliar.id"
+            >All 110+ notes <span aria-hidden="true">↗</span></a
+          >
+        </div>
+        <div class="records">
+          <ul class="rows">
+            <li class="row">
+              <a href="https://blog.kudaliar.id/blog/nitectf-2026-gas-mirage/"
+                >niteCTF 2026: Gas Mirage</a
+              >
+              <span class="tag">evm</span>
+              <time class="date" datetime="2026-12-14">12.14.26</time>
+            </li>
+            <li class="row">
+              <a href="https://blog.kudaliar.id/blog/nitectf-2026-hooks-exchange-service/"
+                >niteCTF 2026: Hook’s Exchange Service</a
+              >
+              <span class="tag">hooks</span>
+              <time class="date" datetime="2026-12-14">12.14.26</time>
+            </li>
+            <li class="row">
+              <a href="https://blog.kudaliar.id/blog/compfest-18-2026-blockjail/"
+                >COMPFEST 18: BlockJail</a
+              >
               <span class="tag">evm bytecode</span>
               <time class="date" datetime="2026-08-30">08.30.26</time>
             </li>
             <li class="row">
-              <a href="https://blog.kudaliar.id/blog/compfest-18-2026-compfest-coin/">COMPFEST 18: Compfest Coin</a>
+              <a href="https://blog.kudaliar.id/blog/compfest-18-2026-compfest-coin/"
+                >COMPFEST 18: Compfest Coin</a
+              >
               <span class="tag">sui move</span>
               <time class="date" datetime="2026-08-30">08.30.26</time>
             </li>
             <li class="row">
-              <a href="https://blog.kudaliar.id/blog/uiuctf-2026-firefly-complete-combustion/">UIUCTF 2026: Firefly: Complete Combustion</a>
+              <a href="https://blog.kudaliar.id/blog/uiuctf-2026-firefly-complete-combustion/"
+                >UIUCTF 2026: Firefly: Complete Combustion</a
+              >
               <span class="tag">pwn</span>
               <time class="date" datetime="2026-08-09">08.09.26</time>
             </li>
             <li class="row">
-              <a href="https://blog.kudaliar.id/blog/sekaictf-2026-migurimental/">SekaiCTF 2026: migurimental</a>
+              <a href="https://blog.kudaliar.id/blog/sekaictf-2026-migurimental/"
+                >SekaiCTF 2026: migurimental</a
+              >
               <span class="tag">web</span>
               <time class="date" datetime="2026-08-09">08.09.26</time>
             </li>
           </ul>
-        </section>
+        </div>
+      </section>
 
-        <section class="block" id="podiums" aria-labelledby="podiums-label" tabindex="-1">
-          <h2 class="label" id="podiums-label">Podiums</h2>
-          <ul class="rows">
-            <li class="row"><span>CodeHawks First Flight #56, Vanguard</span><span class="tag">audit</span><span class="date">#1</span></li>
-            <li class="row"><span>Midnight Network Hackathon, healthcare track</span><span class="tag">hackathon</span><span class="date">1st</span></li>
-            <li class="row"><span>Agents Assemble: The Healthcare AI Endgame</span><span class="tag">hackathon</span><span class="date">1st</span></li>
-            <li class="row"><span>INTECHFEST CTF</span><span class="tag">ctf</span><span class="date">2nd</span></li>
-            <li class="row"><span>DevNetwork AI + ML Hackathon, TrueFoundry track</span><span class="tag">hackathon</span><span class="date">2nd</span></li>
-            <li class="row"><span>07CTF</span><span class="tag">ctf</span><span class="date">3rd</span></li>
-          </ul>
-          <details class="more">
-            <summary>10 more</summary>
-            <ul class="rows">
-              <li class="row"><span>RITSEC CTF, with TCP1P</span><span class="tag">ctf</span><span class="date">3rd</span></li>
-              <li class="row"><span>Solana MagicBlock Hackathon</span><span class="tag">hackathon</span><span class="date">3rd</span></li>
-              <li class="row"><span>Web Data Unlocked Hackathon</span><span class="tag">hackathon</span><span class="date">3rd</span></li>
-              <li class="row"><span>HackerRank Orchestrate Hackathon, Aug 2026</span><span class="tag">hackathon</span><span class="date">3rd</span></li>
-              <li class="row"><span>HackerRank Orchestrate Hackathon, May 2026</span><span class="tag">hackathon</span><span class="date">top 5</span></li>
-              <li class="row"><span>Paradigm Optimization Hackathon</span><span class="tag">hackathon</span><span class="date">top 10</span></li>
-              <li class="row"><span>CyberAcademy Helium Challenge</span><span class="tag">ctf</span><span class="date">top 15</span></li>
-              <li class="row"><span>Waskita Manunggal Siber CTF</span><span class="tag">ctf</span><span class="date">finalist</span></li>
-              <li class="row"><span>Mind The Products Hackathon</span><span class="tag">hackathon</span><span class="date">hm</span></li>
-              <li class="row"><span>Quran Foundations Hackathon</span><span class="tag">hackathon</span><span class="date">hm</span></li>
-            </ul>
-          </details>
-        </section>
-
-        <section class="block" id="contact" aria-labelledby="contact-label" tabindex="-1">
-          <h2 class="label" id="contact-label">Find me</h2>
-          <p class="contact-note">
-            Available for security reviews. Send the repo, the scope, and your
-            launch date.
-          </p>
-          <ul class="rows">
-            <li class="row"><span>Email</span><a class="value" href="mailto:rhaikal91@gmail.com">rhaikal91@gmail.com</a></li>
-            <li class="row"><span>X</span><a class="value" href="https://x.com/acetaminofenol">@acetaminofenol</a></li>
-            <li class="row"><span>GitHub</span><a class="value" href="https://github.com/0xNoramiya">0xNoramiya</a></li>
-            <li class="row"><span>Sherlock</span><a class="value" href="https://audits.sherlock.xyz/watson/kudaliar">kudaliar</a></li>
-            <li class="row"><span>Cantina</span><a class="value" href="https://cantina.xyz/u/kudaliar">kudaliar</a></li>
-            <li class="row"><span>Discord</span><span class="value">@kudaliar1</span></li>
-          </ul>
-        </section>
-      </div>
+      <section class="wrap feature" id="contact" aria-labelledby="contact-label">
+        <div class="chapter">
+          <h2 id="contact-label">Get in touch<span>.</span></h2>
+          <p>Available for security reviews. Send me the repository, scope and launch date.</p>
+        </div>
+        <div class="records">
+          <div class="email">
+            <a href="mailto:rhaikal91@gmail.com">rhaikal91@gmail.com</a>
+            <button type="button" aria-label="Copy email" hidden>
+              <svg viewBox="0 0 24 24" class="icon" aria-hidden="true">
+                <rect x="8" y="8" width="13" height="13" rx="2" />
+                <path d="M16 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v10a1 1 0 0 0 1 1h1" />
+              </svg>
+            </button>
+            <span role="status"></span>
+          </div>
+          <div class="links">
+            <a href="https://github.com/0xNoramiya">GitHub ↗</a>
+            <a href="https://x.com/acetaminofenol">X ↗</a>
+            <a href="https://audits.sherlock.xyz/watson/kudaliar">Sherlock ↗</a>
+            <a href="https://cantina.xyz/u/kudaliar">Cantina ↗</a>
+            <a href="https://profiles.cyfrin.io/u/kudaliar">Cyfrin ↗</a>
+            <a href="https://code4rena.com/@kudaliar">Code4rena ↗</a>
+            <span>Discord @kudaliar1</span>
+          </div>
+        </div>
+      </section>
     </main>
-
-    <footer class="footer">
+    <footer class="wrap footer">
+      <svg class="signal icon" aria-hidden="true" viewBox="0 0 76 28">
+        <path d="M0 15h12q3-6 6 0h7l3 4L33 2l5 24 4-14 2 3h8q6-12 12 0h12" />
+      </svg>
       <p>© <span id="year">2026</span> Muhammad Rifqi Haikal</p>
       <p>There is a flag on this site.</p>
+      <a href="#top">Back to top ↑</a>
     </footer>
   </body>
 </html>

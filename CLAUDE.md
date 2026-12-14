@@ -31,31 +31,26 @@ The CSP is `default-src 'none'` and allows only `'self'` for scripts, styles, fo
 
 ## How the pages fit together
 
-The design follows https://www.nabilkaz.com/: a light page (with a matching dark mode via `prefers-color-scheme`) where one serif sentence is surrounded by small "desk objects", followed by plain lists in one narrow column.
+The site uses a shared masthead, Inter Display, DM Sans, JetBrains Mono and local illustrations. Serve it at the domain root. There is no build or runtime dependency.
 
 | Page | Loads |
 |---|---|
-| `index.html` | `styles.css`, `script.js` (relative paths) |
-| `lab/index.html` | `/styles.css`, `/lab/lab.css`, `/lab/lab.js` |
-| `404.html` | `/styles.css`, `/404.css`, `/404.js` |
+| `index.html` | `styles.css`, `script.js` |
+| `lab/index.html` | `/styles.css`, `/lab/lab.css`, `/lab/lab.js`, `/script.js` |
+| `404.html` | `/styles.css`, `/404.css`, `/404.js`, `/script.js` |
 
-- **`styles.css` is shared by all three pages.** It holds the `@font-face` rules (Newsreader 500 for headlines, DM Sans for body text, JetBrains Mono for labels), the colour tokens on `:root`, and the shared pieces: the `.top`/`.nav` header, the `.obj` desk-object card, the `.cubes`/`.widget-label` device styles, the `.label`/`.row` list styles, and `.footer`. `lab.css` and `404.css` load after it and add only page-specific rules. If you rename or restyle a shared class, check all three pages.
-- **The hero switches layout at 1200px.** At 1200px and wider, `.hero` is a CSS grid that places each object around the `h1` via `grid-template-areas`. Below that it's a centred, wrapping pile where each object is tilted through its `--tilt` custom property.
-- **`404.html` must keep root-absolute URLs.** Cloudflare Pages serves it for any unknown path, at any depth. `404.js` echoes the requested path into the route card, and it must stay text-only, because the path is visitor-controlled.
-- **Each JS file is a self-contained IIFE** loaded with `defer`, with no modules and no dependencies. `script.js` runs the Banjarmasin clock (`Asia/Makassar`), the record card's tabs, and the footer year.
-- **The page must read correctly without JS.** Without JS, the clock shows "UTC+8" and the record card stays on its first tab. In the lab, the buttons ship `disabled` and `lab.js` enables them.
-- **Motion respects reduced-motion settings.** CSS gates it behind `@media (prefers-reduced-motion: no-preference)`: the hero objects settle in once, and the ECG trace sweeps.
+- The top of `script.js` handles the mobile navigation on all three pages. The rest runs only on the homepage. Keep the masthead markup consistent.
+- The anatomy viewer starts with the heart. The other two illustrations load on demand. Keep the plate names, filenames in `assets/plates/`, and alternative text in sync with `script.js`. Check the magnifier with arrow keys, a pointer and touch.
+- The clock uses Asia/Makassar. Without JavaScript, UTC+8 is displayed, the mobile navigation remains visible and all ten projects can be read using native disclosures. The lab simulator only enables its buttons after its script loads.
+- Project filters match space-separated `data-category` values to the visible filter text. Update the work and podium totals when changing rows. The writing links and count are a handpicked snapshot of the blog feed.
+- Test light and dark modes, reduced motion and keyboard navigation. Verify the lab and 404 after shared style edits.
+- `404.html` needs root-absolute paths so it can be served for unknown routes at any depth. The requested path in `404.js` is visitor-controlled and must stay text-only.
 
-## Findings section
+## Audits
 
-Findings are `<li class="row" id="…">` rows grouped under one `h3.group` per protocol. Each row links to its Sherlock or Cantina page.
+The Audits section shows 50+ findings across all protocols and seven contest ranks. Update metadata and the corresponding visible totals together when they change.
 
-- **Keep the IDs stable.** The lab links to `/#rf-01`, and the deployed site's section anchors (`#findings`, `#tooling`, `#writing`, `#about`, `#contact`) may be linked from elsewhere.
-- **Update the counts by hand** when you add or remove a finding. They are hard-coded in:
-  - the `<meta name="description">` and `og:description`
-  - the `#findings-label` severity split ("5 medium · 2 low")
-  - the hero widget: the seven `.cube` SVGs (`.is-medium` marks a medium) and its "7 on Sherlock + Cantina" note
-  - the record card's "findings 7" tab and its per-protocol counts
+Keep the public section anchors `#findings`, `#projects`, `#tooling`, `#writing`, `#podiums`, `#about` and `#contact` stable. The lab links back to `/#findings`. Old finding bookmarks also lead to the audit record.
 
 **Disclosure embargo:** the XRP Ledger findings (`xrpl-01` to `xrpl-04`) stay at public-title level, marked "Embargoed", until Sherlock publishes the contest report.
 
